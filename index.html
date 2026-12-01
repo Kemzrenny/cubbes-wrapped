@@ -363,9 +363,25 @@
     if (e.key === 'ArrowLeft') go(-1);
   });
 
+  // Demo data shown when no ?email= is given (or with ?demo=1)
+  const DEMO = {
+    profile: { name: 'Adaeze Okonkwo' },
+    study_minutes: 2847,
+    sessions: 64,
+    active_days: 41,
+    streak: 12,
+    topics: 23,
+    past_questions: 186,
+    ai_sessions: 37,
+    materials_unique: 15,
+    rank: { percentile_top: 8, position: 214, total_active: 2731 }
+  };
+
   async function load() {
-    if (!email) {
-      document.getElementById('state').textContent = 'No student specified.';
+    if (!email || qs.get('demo') === '1') {
+      cards = buildCards(DEMO);
+      idx = 0;
+      render();
       return;
     }
     try {
